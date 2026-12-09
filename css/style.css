@@ -1,0 +1,221 @@
+/* Barrio de la Vega — estilos. Paleta apagada / atardecer, sin imágenes externas. */
+:root {
+  --bg: #1a1626;
+  --panel: #241f33;
+  --panel-2: #2e2742;
+  --text: #f2ead8;
+  --muted: #b8ad9a;
+  --accent: #e8a54d;
+  --accent-2: #c95d7a;
+  --good: #7ab87a;
+  --danger: #d95d5d;
+  --border: #4a3f5d;
+  --hud-bg: rgba(26, 22, 38, 0.88);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+}
+
+#app { position: fixed; inset: 0; }
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  background: #7a8a5d;
+}
+
+/* ---------- HUD superior ---------- */
+#hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 8px 10px;
+  pointer-events: none;
+  z-index: 5;
+}
+#hud .hud-left, #hud .hud-right { display: flex; gap: 8px; align-items: center; }
+.hud-chip {
+  background: var(--hud-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hud-chip .label { color: var(--muted); font-weight: 400; margin-right: 4px; }
+#hud-money { color: var(--accent); }
+#hud-heat.high { color: var(--danger); }
+#hud-heat.mid { color: var(--accent); }
+
+/* Minimapa circular */
+#minimap {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  background: #2e3a2e;
+  pointer-events: auto;
+  flex: none;
+}
+@media (max-height: 420px) { #minimap { width: 72px; height: 72px; } }
+
+/* ---------- Botones táctiles ---------- */
+#touch-buttons {
+  position: absolute;
+  right: 12px; bottom: 12px;
+  display: flex;
+  gap: 10px;
+  z-index: 6;
+}
+.btn {
+  min-width: 48px; min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--hud-bg);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.btn:active { background: var(--panel-2); transform: scale(0.97); }
+.btn-primary { background: var(--accent); color: #1a1626; border-color: var(--accent); }
+.btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+.btn-small { min-height: 40px; padding: 8px 12px; font-size: 14px; }
+
+/* Zona táctil izquierda (invisible, solo indicador sutil) */
+#touch-zone {
+  position: absolute;
+  left: 12px; bottom: 12px;
+  width: 120px; height: 120px;
+  border: 2px dashed rgba(242, 234, 216, 0.25);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(242, 234, 216, 0.55);
+  font-size: 13px; text-align: center;
+  pointer-events: none;
+  z-index: 4;
+}
+#joystick {
+  position: absolute;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: rgba(232, 165, 77, 0.55);
+  border: 2px solid rgba(242, 234, 216, 0.7);
+  display: none;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Botón pantalla completa */
+#btn-fullscreen {
+  position: absolute;
+  top: 64px; right: 12px;
+  z-index: 6;
+}
+
+/* ---------- Overlays: panel, teléfono, minijuego, toast ---------- */
+.overlay {
+  position: absolute; inset: 0;
+  display: none;
+  align-items: center; justify-content: center;
+  background: rgba(10, 8, 18, 0.6);
+  z-index: 20;
+}
+.overlay.open { display: flex; }
+
+#panel-box, #phone-box, #minigame-box {
+  width: min(560px, 92vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+#panel-box h2, #phone-box h2, #minigame-box h2 { margin: 0 0 12px; font-size: 20px; }
+#panel-box h3 { margin: 16px 0 8px; font-size: 16px; color: var(--accent); }
+#panel-body p, #phone-body p { line-height: 1.5; color: var(--text); }
+#panel-body .muted, .muted { color: var(--muted); font-size: 14px; }
+
+.panel-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.panel-close {
+  float: right;
+  min-width: 48px; min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Listas tipo teléfono */
+.phone-list { list-style: none; margin: 0; padding: 0; }
+.phone-list li {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; gap: 10px;
+}
+.phone-list li:last-child { border-bottom: 0; }
+.phone-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.phone-tabs .btn.active { background: var(--accent); color: #1a1626; }
+
+/* Toasts */
+#toast {
+  position: absolute;
+  left: 50%; bottom: 96px;
+  transform: translateX(-50%);
+  background: var(--hud-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 30;
+  max-width: 90vw;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#toast.show { opacity: 1; }
+
+/* Pantalla de inicio / rotación */
+#rotate-hint {
+  position: absolute; inset: 0;
+  display: none;
+  align-items: center; justify-content: center;
+  background: var(--bg);
+  z-index: 40;
+  text-align: center;
+  padding: 24px;
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  #rotate-hint { display: flex; }
+}
+
+@media (max-width: 700px) {
+  .hud-chip { font-size: 13px; padding: 5px 9px; }
+  #touch-zone { width: 96px; height: 96px; }
+  .btn { padding: 10px 12px; font-size: 14px; }
+}

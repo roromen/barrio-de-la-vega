@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1626">
+  <meta name="description" content="Barrio de la Vega: juego de gestión y barrio en horizontal para móvil. Ficción, sin química real, solo mecánicas abstractas.">
+  <title>Barrio de la Vega</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a1626'/%3E%3Crect x='10' y='30' width='18' height='18' fill='%23e8a54d'/%3E%3Crect x='36' y='22' width='18' height='26' fill='%237ab87a'/%3E%3Ccircle cx='46' cy='14' r='6' fill='%23f2d98a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+
+    <!-- HUD superior -->
+    <header id="hud">
+      <div class="hud-left">
+        <span class="hud-chip" id="hud-money">500 €</span>
+        <span class="hud-chip"><span class="label">🕐</span><span id="hud-time">08:00</span></span>
+        <span class="hud-chip" id="hud-day">Día 1</span>
+        <span class="hud-chip" id="hud-rank">Mangante · 0 XP</span>
+        <span class="hud-chip" id="hud-heat">Calor 0%</span>
+        <span class="hud-chip" id="hud-gas">⛽ 100%</span>
+      </div>
+      <div class="hud-right">
+        <canvas id="minimap" width="96" height="96" aria-label="Minimapa del barrio"></canvas>
+      </div>
+    </header>
+
+    <button id="btn-fullscreen" class="btn btn-small" type="button" aria-label="Pantalla completa">⛶ Pantalla completa</button>
+
+    <!-- Zona táctil izquierda (indicador; el joystick aparece donde toques) -->
+    <div id="touch-zone">◀ Mover<br>(mitad izquierda)</div>
+    <div id="joystick"></div>
+
+    <!-- Botones táctiles derecha -->
+    <nav id="touch-buttons" aria-label="Acciones">
+      <button id="btn-interact" class="btn btn-primary" type="button">Interactuar</button>
+      <button id="btn-phone" class="btn" type="button">📱 Teléfono</button>
+      <button id="btn-vehicle" class="btn" type="button">🚗 Vehículo</button>
+    </nav>
+
+    <!-- Panel de menús -->
+    <div id="panel" class="overlay" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+      <div id="panel-box">
+        <button id="panel-close" class="panel-close" type="button" aria-label="Cerrar">✕</button>
+        <h2 id="panel-title">Menú</h2>
+        <div id="panel-body"></div>
+      </div>
+    </div>
+
+    <!-- Teléfono -->
+    <div id="phone" class="overlay" role="dialog" aria-modal="true" aria-labelledby="phone-title">
+      <div id="phone-box">
+        <button id="phone-close" class="panel-close" type="button" aria-label="Cerrar teléfono">✕</button>
+        <h2 id="phone-title">📱 Teléfono</h2>
+        <div id="phone-body"><p class="muted">Sin mensajes todavía. Los contactos y pedidos aparecerán aquí.</p></div>
+      </div>
+    </div>
+
+    <!-- Minijuego -->
+    <div id="minigame" class="overlay" role="dialog" aria-modal="true" aria-labelledby="minigame-title">
+      <div id="minigame-box">
+        <button id="minigame-close" class="panel-close" type="button" aria-label="Cerrar minijuego">✕</button>
+        <h2 id="minigame-title">Minijuego</h2>
+        <div id="minigame-body"></div>
+      </div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <div id="rotate-hint">
+      <div>
+        <h2>🔄 Gira el móvil</h2>
+        <p>Barrio de la Vega se juega en horizontal (paisaje).</p>
+        <p class="muted">Gira el dispositivo para jugar cómodo.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/save.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/crops.js"></script>
+  <script src="js/processing.js"></script>
+  <script src="js/mixing.js"></script>
+  <script src="js/clients.js"></script>
+  <script src="js/dealer.js"></script>
+  <script src="js/vehicles.js"></script>
+  <script src="js/police.js"></script>
+  <script src="js/economy.js"></script>
+  <script src="js/phone.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
